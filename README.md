@@ -4,7 +4,6 @@ A minimal, editorial-style personal portfolio built with React, Vite, and Framer
 
 ## ✨ Features
 
-- **Dark Editorial Luxury** aesthetic with custom typography and accent colors
 - **Smooth animations** powered by Framer Motion (scroll-triggered reveals, hover interactions)
 - **Custom cursor** that reacts to interactive elements
 - **Categorized skills** — Languages, Frontend, CS Fundamentals, Tools & Platforms
