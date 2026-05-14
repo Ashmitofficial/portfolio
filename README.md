@@ -1,16 +1,61 @@
-# React + Vite
+# Ashmit — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimal, editorial-style personal portfolio built with React, Vite, and Framer Motion.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Dark Editorial Luxury** aesthetic with custom typography and accent colors
+- **Smooth animations** powered by Framer Motion (scroll-triggered reveals, hover interactions)
+- **Custom cursor** that reacts to interactive elements
+- **Categorized skills** — Languages, Frontend, CS Fundamentals, Tools & Platforms
+- **Project showcase** with hover-reveal descriptions and GitHub links
+- **Contact section** with one-click copy for email and phone
+- **Infinite marquee** banner for visual flair
 
-## React Compiler
+## 🛠 Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** + **Vite** for fast development and builds
+- **Framer Motion** for animations
+- **Vanilla CSS** with CSS custom properties for theming
+- **Lucide React** for icons
 
-## Expanding the ESLint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+# Install dependencies
+npm install
+
+# Start dev server
+npm run dev
+
+# Build for production
+npm run build
+```
+
+## 📁 Project Structure
+
+```
+src/
+├── components/
+│   ├── Hero.jsx          # Landing section with portrait and intro
+│   ├── About.jsx         # Bio and categorized skills
+│   ├── Projects.jsx      # Project list with hover interactions
+│   ├── Contact.jsx       # Email, phone, and social links
+│   ├── Navigation.jsx    # Sticky nav bar
+│   ├── CustomCursor.jsx  # Custom cursor component
+│   └── MagneticButton.jsx
+├── App.jsx
+├── index.css             # Global styles and design tokens
+└── main.jsx
+```
+
+## 📬 Contact
+
+- **Email:** ashmitkumarsingh5@gmail.com
+- **GitHub:** [Ashmitofficial](https://github.com/Ashmitofficial)
+- **LinkedIn:** [Ashmit Kumar Singh](https://www.linkedin.com/in/ashmit-kumar-singh-793a5a223)
+- **LeetCode:** [Ashmit16](https://leetcode.com/u/Ashmit16/)
+
+---
+
+Designed & built by Ashmit • 2026
