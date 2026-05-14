@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ashmit • Portfolio</title>
+    <meta
+      name="description"
+      content="A creative portfolio with a hero image, interactive text, projects, and contact links."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600&family=Unbounded:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <div class="nav__inner">
+        <a class="brand" href="#top" aria-label="Go to top">
+          <span class="brand__mark" aria-hidden="true">◌</span>
+          <span class="brand__text">Ashmit</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Primary">
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero" data-hero>
+        <div class="hero__bg" aria-hidden="true">
+          <div class="hero__stage" data-parallax>
+            <img class="hero__photo" src="./assets/me.png" alt="" />
+          </div>
+          <div class="hero__shade"></div>
+          <div class="hero__grain"></div>
+        </div>
+
+        <div class="container hero__content">
+
+
+          <div class="hero__stack">
+            <p class="kicker magnetic" data-magnetic>
+              Creative Developer • UI • Motion
+            </p>
+            <h1 class="headline magnetic" data-magnetic>
+              Hi, I’m <span class="headline__name">Ashmit</span>.
+            </h1>
+            <p class="subhead magnetic" data-magnetic>
+              I build clean websites with personality. Hover around the text.
+            </p>
+
+            <div class="cta">
+              <a class="btn" href="#projects" data-magnetic>See projects</a>
+              <a class="btn btn--soft" href="#contact" data-magnetic>Contact</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="h2">Projects</h2>
+            <p class="lede">
+              Click a tab. Each project has an image slot you can replace later.
+            </p>
+          </div>
+
+          <div class="tabs" data-tabs>
+            <div class="tabs__list" role="tablist" aria-label="Projects">
+              <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="p1">
+                Project One
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="p2">
+                Project Two
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="p3">
+                Project Three
+              </button>
+            </div>
+
+            <div class="tabs__panels">
+              <article class="panel is-active" role="tabpanel" data-panel="p1">
+                <div class="panel__media">
+                  <div class="imgslot">
+                    <span>Drop / replace project image</span>
+                  </div>
+                </div>
+                <div class="panel__content">
+                  <h3 class="h3">Project One</h3>
+                  <p class="para">
+                    Mock description. Add what you built, the stack, and the outcome.
+                  </p>
+                  <div class="panel__links">
+                    <a class="plink" href="#" aria-disabled="true">Live</a>
+                    <a class="plink" href="#" aria-disabled="true">GitHub</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="panel" role="tabpanel" data-panel="p2">
+                <div class="panel__media">
+                  <div class="imgslot">
+                    <span>Drop / replace project image</span>
+                  </div>
+                </div>
+                <div class="panel__content">
+                  <h3 class="h3">Project Two</h3>
+                  <p class="para">
+                    Mock description. Add what you built, the stack, and the outcome.
+                  </p>
+                  <div class="panel__links">
+                    <a class="plink" href="#" aria-disabled="true">Live</a>
+                    <a class="plink" href="#" aria-disabled="true">GitHub</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="panel" role="tabpanel" data-panel="p3">
+                <div class="panel__media">
+                  <div class="imgslot">
+                    <span>Drop / replace project image</span>
+                  </div>
+                </div>
+                <div class="panel__content">
+                  <h3 class="h3">Project Three</h3>
+                  <p class="para">
+                    Mock description. Add what you built, the stack, and the outcome.
+                  </p>
+                  <div class="panel__links">
+                    <a class="plink" href="#" aria-disabled="true">Live</a>
+                    <a class="plink" href="#" aria-disabled="true">GitHub</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section section--last">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="h2">Contact</h2>
+            <p class="lede">Mock details for now — replace whenever you want.</p>
+          </div>
+
+          <div class="contactbox">
+            <a class="contactrow" href="mailto:ashmit.dev@example.com">
+              <span class="contactrow__k">Email</span>
+              <span class="contactrow__v">ashmit.dev@example.com</span>
+            </a>
+            <a class="contactrow" href="https://github.com/ashmitdev" target="_blank" rel="noreferrer">
+              <span class="contactrow__k">GitHub</span>
+              <span class="contactrow__v">github.com/ashmitdev</span>
+            </a>
+            <a class="contactrow" href="tel:+910000000000">
+              <span class="contactrow__k">Phone</span>
+              <span class="contactrow__v">+91 00000 00000</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© <span id="year"></span> Ashmit</span>
+        <span class="footer__sep" aria-hidden="true">·</span>
+        <a class="footer__link" href="#top">Back to top</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

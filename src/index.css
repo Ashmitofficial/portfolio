@@ -1,0 +1,220 @@
+/* ========================================
+   RISOGRAPH ART-PRINT PORTFOLIO THEME
+   ======================================== */
+
+:root {
+  /* Core palette — warm paper + Risograph orange */
+  --bg: #F2EDE8;
+  --bg-secondary: #EAE4DD;
+  --bg-nav: rgba(242, 237, 232, 0.85);
+  --accent: #E8521F;
+  --accent-light: rgba(232, 82, 31, 0.12);
+  --text: #1A1A1A;
+  --text-muted: rgba(26, 26, 26, 0.5);
+  --text-subtle: rgba(26, 26, 26, 0.25);
+  --border: rgba(26, 26, 26, 0.1);
+
+  /* Risograph-specific */
+  --riso-orange: #E8521F;
+  --riso-blue: #0078BF;
+  --riso-offset: 1.5px;
+
+  /* Typography */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', 'DM Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-script: 'Yesteryear', cursive;
+}
+
+/* ---- Reset ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none; /* Custom cursor everywhere */
+}
+
+@media (pointer: coarse) {
+  * { cursor: auto !important; }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+body {
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  /* Subtle concrete paper texture via repeating gradient noise */
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(200, 190, 175, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(180, 170, 155, 0.1) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* ---- Typography Fluids ---- */
+.heading-hero {
+  font-family: 'Cookie', var(--font-script);
+  font-size: clamp(10rem, 31vw, 28rem);
+  color: var(--riso-orange);
+  line-height: 0.82;
+  font-weight: 400;
+  /* Risograph color offset / misregistration effect */
+  text-shadow:
+    var(--riso-offset) var(--riso-offset) 0px rgba(0, 120, 191, 0.18),
+    calc(var(--riso-offset) * -0.5) calc(var(--riso-offset) * -0.5) 0px rgba(232, 82, 31, 0.1);
+}
+
+@media (max-width: 768px) {
+  .heading-hero {
+    font-size: clamp(7rem, 30vw, 11rem);
+  }
+}
+
+.heading-section {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 600;
+}
+
+.text-body {
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---- Risograph Grain Texture Overlay ---- */
+.grain-overlay {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200vw;
+  height: 200vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.06;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  animation: grainShift 0.5s steps(6) infinite;
+}
+
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-2%, -3%); }
+  20% { transform: translate(3%, 1%); }
+  30% { transform: translate(-1%, 3%); }
+  40% { transform: translate(2%, -2%); }
+  50% { transform: translate(-3%, 2%); }
+  60% { transform: translate(1%, -1%); }
+  70% { transform: translate(-2%, 3%); }
+  80% { transform: translate(3%, -3%); }
+  90% { transform: translate(-1%, 1%); }
+}
+
+/* ---- Base Sections ---- */
+section {
+  padding: 8rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  scroll-margin-top: 100px;
+}
+
+/* ---- Accessibility ---- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ---- Navigation Underline Animation ---- */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: var(--riso-orange);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---- Risograph Offset Utility ---- */
+.riso-offset {
+  position: relative;
+}
+.riso-offset::before {
+  content: attr(data-text);
+  position: absolute;
+  top: var(--riso-offset);
+  left: var(--riso-offset);
+  color: var(--riso-blue);
+  opacity: 0.15;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ---- Parallax Background Shapes ---- */
+.parallax-shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.parallax-shapes .shape {
+  position: absolute;
+  border: 1px solid rgba(26, 26, 26, 0.04);
+  border-radius: 2px;
+}
+
+.parallax-shapes .shape-circle {
+  border-radius: 50%;
+}
+
+/* ---- Hero Greeting Script ---- */
+.hero-greeting {
+  font-family: var(--font-script);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* ---- Selection Color ---- */
+::selection {
+  background: var(--riso-orange);
+  color: #fff;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 26, 26, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 26, 26, 0.3);
+}
